@@ -1,12 +1,9 @@
+-- Grounded in QDS (contracts/QDSBondingCurveToken.sol, contracts/QDSConwayRegistry.sol, contracts/QDSEventMarketRouter.sol, contracts/QDSQuantumVault.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def qdsUnitCostWei : Nat := 1
+def qdsMaxCap : Nat := 10000
+def qdsDecimals : Nat := 18
+inductive QdsErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
